@@ -1,0 +1,38 @@
+# Build output
+/target/
+/build/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# Spring profiles
+application-local.yml
+application-local.yaml
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Test reports
+/surefire-reports/
+/failsafe-reports/
