@@ -10,6 +10,19 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - ecommerce-net
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.1
+    container_name: keycloak
+    command: start-dev
+    ports:
+      - "8085:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    networks:
+      - ecommerce-net
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin
@@ -23,11 +36,15 @@ services:
       - "5050:80"
     volumes:
       - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - ecommerce-net
   redis:
     image: redis:7
     container_name: redis-cache
     ports:
       - "6379:6379"
+    networks:
+      - ecommerce-net
   rabbitmq:
     image: rabbitmq:3.12-management
     container_name: rabbitmq
@@ -42,9 +59,88 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - ecommerce-net
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    networks:
+      - ecommerce-net
+
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - ecommerce-net
+
+  minio:
+      image: minio/minio
+      container_name: minio
+      command: server /data --console-address ":9001"
+      ports:
+        - "9000:9000"
+        - "9001:9001"
+      environment:
+        MINIO_ROOT_USER: admin
+        MINIO_ROOT_PASSWORD: password
+      volumes:
+        - minio-data:/data
+      networks:
+        - ecommerce-net
+
+  loki:
+      image: grafana/loki:2.9.4
+      container_name: loki
+      ports:
+        - "3100:3100"
+      command: -config.file=/etc/loki/loki.yml
+      volumes:
+        - ./loki:/etc/loki
+      depends_on:
+        - minio
+      networks:
+        - ecommerce-net
+
+  alloy:
+      image: grafana/alloy:latest
+      container_name: alloy
+      ports:
+        - "12345:12345"
+      command: run /etc/alloy/config.alloy
+      volumes:
+        - ./alloy/:/etc/alloy/
+        - ./logs:/rootfolder/logs
+      depends_on:
+        - loki
+      networks:
+        - ecommerce-net
+
+  grafana:
+      image: grafana/grafana
+      container_name: grafana
+      ports:
+        - "3000:3000"
+      depends_on:
+        - loki
+        - zipkin
+      networks:
+        - ecommerce-net
 
 volumes:
   pgdata:
   rabbitmq-data:
   pgadmin-data:
+  minio-data:
+
+networks:
+  ecommerce-net:
+    driver: bridge

@@ -3,3 +3,7 @@ spring:
     name: product-ms
   config:
     import: configserver:http://localhost:8888
+
+logging:
+  file:
+    path: ${LOG_PATH}

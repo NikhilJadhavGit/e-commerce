@@ -7,17 +7,37 @@ import com.nikhil.product.dto.response.ProductSummaryResponse;
 import com.nikhil.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
+@Slf4j
 public class ProductController {
 
     private final ProductService productService;
+    int retryCount = 0;
+    @GetMapping("/retryTest/{flag}")
+    public ResponseEntity<String> retryTest(@PathVariable boolean flag,@RequestHeader("X-USER-ID") String userId,@RequestHeader("X-USER-ROLES") String roles){
+        System.out.println(userId);
+        System.out.println(roles);
+        if(flag){
+            retryCount++;
+            System.out.println(retryCount);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Retry Test");
+        }
+        else{
+            retryCount = 0;
+            return ResponseEntity.status(HttpStatus.OK).body("Retry Test");
+        }
+
+    }
+
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -32,6 +52,7 @@ public class ProductController {
 
     @GetMapping
     public Page<ProductSummaryResponse> readProducts(Pageable pageable){
+        log.info("Inside getOrders API");
         return productService.readProducts(pageable);
     }
 

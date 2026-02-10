@@ -25,6 +25,7 @@ public class ProductService {
 
     //createProduct
     public ProductResponse createProduct(CreateProductRequest request) {
+        System.out.println("hello");
         Product product = productMapper.toEntity(request);
         productRepository.save(product);
         return productMapper.toResponse(product);
