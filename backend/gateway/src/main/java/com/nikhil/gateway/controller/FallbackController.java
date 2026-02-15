@@ -17,6 +17,12 @@ public class FallbackController {
     @GetMapping("/fallback/cart")
     public Mono<ResponseEntity<String>> cartFallback() {
         return Mono.just(ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                .body("Product service is temporarily unavailable"));
+                .body("Cart service is temporarily unavailable"));
+    }
+
+    @GetMapping("/fallback/order")
+    public Mono<ResponseEntity<String>> orderFallback() {
+        return Mono.just(ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body("Order service is temporarily unavailable"));
     }
 }

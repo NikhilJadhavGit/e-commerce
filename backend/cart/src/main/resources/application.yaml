@@ -3,7 +3,14 @@ spring:
     name: cart-ms
   config:
     import: configserver:http://localhost:8888
-
+  cloud:
+    discovery:
+      reactive:
+        enabled: false
+    loadbalancer:
+      ignore-hosts:
+        - localhost
+        - 127.0.0.1
 logging:
   file:
     path: ${LOG_PATH}

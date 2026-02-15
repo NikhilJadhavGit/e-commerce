@@ -9,6 +9,8 @@ import com.nikhil.cart.repository.CartItemRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +21,13 @@ import java.util.Optional;
 public class CartService {
     private final CartMapper cartMapper;
     private final CartItemRepo cartItemRepo;
-
+//    private final RestClient productRestClient;
     public CartResponseDTO addToCart(CartRequestDTO cartReqDTO, String userId){
+        //Validate from product service
+//        if(!productExists(cartReqDTO.getProductId())){
+//            throw new NotFoundException("Product not found");
+//        }
+        //Validate if the product is already in the cart
         Optional<CartItem> cartItemOptional = cartItemRepo.findByProductIdAndUserId(cartReqDTO.getProductId(),userId);
         CartItem cartItem;
         if(cartItemOptional.isPresent()){
@@ -66,4 +73,19 @@ public class CartService {
     public void clearCart(String userId){
         cartItemRepo.deleteByUserId(userId);
     }
+
+//    private boolean productExists(long productId) {
+//        try {
+//            productRestClient
+//                    .get()
+//                    .uri("api/v1/products/{id}", productId)
+//                    .retrieve()
+//                    .toBodilessEntity(); // no response body needed
+//
+//            return true;
+//
+//        } catch (HttpClientErrorException.NotFound ex) {
+//            return false;
+//        }
+//    }
 }

@@ -1,10 +1,8 @@
-package com.nikhil.gateway;
+package com.nikhil.gateway.config;
 
-import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
 import org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter;
 import org.springframework.cloud.gateway.route.RouteLocator;
@@ -67,6 +65,26 @@ public class GatewayConfig {
                                                 c.setName("cart-circuit-breaker")
                                                         .setFallbackUri("forward:/fallback/cart")))
                         .uri("lb://CART-MS"))
+                .route("order-ms", r -> r.path("/api/v1/order/**")
+                        .filters(f ->
+                                f.requestRateLimiter(rl -> rl
+                                                .setRateLimiter(redisRateLimiter())
+                                                .setKeyResolver(ipKeyResolver())
+                                        )
+                                        .retry(retry ->
+                                                retry.setRetries(2)
+                                                        .setMethods(HttpMethod.GET)
+                                                        .setStatuses(HttpStatus.INTERNAL_SERVER_ERROR,
+                                                                HttpStatus.BAD_GATEWAY,
+                                                                HttpStatus.SERVICE_UNAVAILABLE)
+                                                        .setBackoff(Duration.ofMillis(200),
+                                                                Duration.ofSeconds(2),
+                                                                2,
+                                                                false)
+                                        ).circuitBreaker(c ->
+                                                c.setName("order-circuit-breaker")
+                                                        .setFallbackUri("forward:/fallback/order")))
+                        .uri("lb://ORDER-MS"))
                 .build();
     }
 
