@@ -8,7 +8,7 @@ import {
 import CartItem from "../components/CartItem";
 import { fetchProductById } from "../api/productApi";
 import { fetchCart,deleteOneFromCart,addToCart,clearCart,deleteItemFromCart } from "../api/cartApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 import { checkout } from "../api/orderApi";
 import { useNavigate } from "react-router-dom";
 

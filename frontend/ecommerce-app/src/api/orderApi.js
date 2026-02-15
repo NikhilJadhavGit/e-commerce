@@ -1,5 +1,10 @@
+const required = (value, name) => {
+  if (!value) throw new Error(`${name} not configured`);
+  return value;
+};
+const API_BASE = required(import.meta.env.VITE_API_BASE_URL);
 export async function checkout(token) {
-  const response = await fetch("http://localhost:8080/api/v1/order", {
+  const response = await fetch(`${API_BASE}/api/v1/order`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -14,7 +19,7 @@ export async function checkout(token) {
 }
 
 export async function fetchOrders(token) {
-  const response = await fetch("http://localhost:8080/api/v1/order", {
+  const response = await fetch(`${API_BASE}/api/v1/order`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -29,7 +34,7 @@ export async function fetchOrders(token) {
 
 export async function fetchOrderById(orderId, token) {
   const response = await fetch(
-    `http://localhost:8080/api/v1/order/${orderId}`,
+    `${API_BASE}/api/v1/order/${orderId}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

@@ -2,17 +2,38 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
+
   - job_name: "product-ms"
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets:
-          - host.docker.internal:8081
+      - targets: ["product:8081"]
+
+  - job_name: "order-ms"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["order:8083"]
+
+  - job_name: "cart-ms"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["cart:8082"]
+
+  - job_name: "notification-ms"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["notification:8084"]
+
   - job_name: "api-gateway"
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets:
-          - host.docker.internal:8080
+      - targets: ["gateway:8080"]
 
-    # static_configs:Docker
-    #   - targets:
-    #       - product-ms:8080
+  - job_name: "eureka-server"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["eureca:8761"]
+
+  - job_name: "config-server"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["configserver:8888"]

@@ -1,5 +1,11 @@
+const required = (value, name) => {
+  if (!value) throw new Error(`${name} not configured`);
+  return value;
+};
+const API_BASE = required(import.meta.env.VITE_API_BASE_URL);
+
 export async function fetchCart(token) {
-  const response = await fetch("http://localhost:8080/api/v1/cart", {
+  const response = await fetch(`${API_BASE}/api/v1/cart`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -13,7 +19,7 @@ export async function fetchCart(token) {
 }
 
 export async function addToCart(productId, quantity, token) {
-  const response = await fetch("http://localhost:8080/api/v1/cart", {
+  const response = await fetch(`${API_BASE}/api/v1/cart`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -33,7 +39,7 @@ export async function addToCart(productId, quantity, token) {
 }
 
 export async function deleteOneFromCart(productId, token) {
-  const response = await fetch(`http://localhost:8080/api/v1/cart/one/${productId}`, {
+  const response = await fetch(`${API_BASE}/api/v1/cart/one/${productId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -47,7 +53,7 @@ export async function deleteOneFromCart(productId, token) {
 }
 
 export async function deleteItemFromCart(productId, token) {
-  const response = await fetch(`http://localhost:8080/api/v1/cart/${productId}`, {
+  const response = await fetch(`${API_BASE}/api/v1/cart/${productId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -60,7 +66,7 @@ export async function deleteItemFromCart(productId, token) {
 }
 
 export async function clearCart(token) {
-  const response = await fetch("http://localhost:8080/api/v1/cart", {
+  const response = await fetch(`${API_BASE}/api/v1/cart`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,

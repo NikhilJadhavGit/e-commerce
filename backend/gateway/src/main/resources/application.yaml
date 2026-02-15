@@ -1,70 +1,14 @@
-server:
-  port: 8080
-
 spring:
   application:
     name: api-gateway
-  zipkin:
-    base-url: ${ZIPKIN_URL}
-  redis:
-    host: ${REDIS_HOST}
-    port: ${REDIS_PORT}
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: ${KEYCLOAK_URL}
-eureka:
-  client:
-    service-url:
-      defaultZone: ${EUREKA_URL}
+  config:
+    import: configserver:${CONFIG_SERVER_URL}
+
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics,prometheus,circuitbreakers
-    endpoint:
-      health:
-        show-details: always
-  metrics:
-    tags:
-      application: ${spring.application.name}
   tracing:
-    sampling:
-      probability: 1.0
-
-resilience4j:
-  circuitbreaker:
-    instances:
-      products-circuit-breaker:
-        slidingWindowType: COUNT_BASED
-        slidingWindowSize: 10
-        minimumNumberOfCalls: 5
-        failureRateThreshold: 50
-        waitDurationInOpenState: 10s
-        permittedNumberOfCallsInHalfOpenState: 3
-        automaticTransitionFromOpenToHalfOpenEnabled: true
-      cart-circuit-breaker:
-        slidingWindowType: COUNT_BASED
-        slidingWindowSize: 10
-        minimumNumberOfCalls: 5
-        failureRateThreshold: 50
-        waitDurationInOpenState: 10s
-        permittedNumberOfCallsInHalfOpenState: 3
-        automaticTransitionFromOpenToHalfOpenEnabled: true
-      order-circuit-breaker:
-        slidingWindowType: COUNT_BASED
-        slidingWindowSize: 10
-        minimumNumberOfCalls: 5
-        failureRateThreshold: 50
-        waitDurationInOpenState: 10s
-        permittedNumberOfCallsInHalfOpenState: 3
-        automaticTransitionFromOpenToHalfOpenEnabled: true
+    export:
+      zipkin:
+        endpoint: ${ZIPKIN_URL}
 
 
-logging:
-  file:
-    path: ${LOG_PATH}
-  level:
-    org.springframework.cloud.gateway: DEBUG

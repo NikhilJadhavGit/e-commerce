@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Container, Typography, Card, CardContent, Box, Chip } from "@mui/material";
 import { fetchOrders } from "../api/orderApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 import { formatRelativeTime } from "../utils/time";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";

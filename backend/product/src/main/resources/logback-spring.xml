@@ -3,7 +3,7 @@
     <!-- Read Spring property -->
     <springProperty name="LOG_PATH"
                     source="logging.file.path"
-                    defaultValue="/tmp/logs/ProductMS"/>
+                    defaultValue="/tmp/logs/"/>
     <springProperty name="APP_NAME"
                     source="spring.application.name"
                     defaultValue="productMS"/>
@@ -16,7 +16,7 @@
         <rollingPolicy
                 class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
             <fileNamePattern>
-                ${LOG_PATH}/orders-%d{yyyy-MM-dd}.log
+                ${LOG_PATH}/${APP_NAME}-%d{yyyy-MM-dd}.log
             </fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>

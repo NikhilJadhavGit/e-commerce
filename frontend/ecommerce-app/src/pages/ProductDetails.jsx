@@ -10,7 +10,7 @@ import {
   Chip,
 } from "@mui/material";
 import { fetchProductById } from "../api/productApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 
 
 

@@ -10,14 +10,17 @@ spring:
           uri: ${GIT_URI}
           clone-on-start: true
 
-    rabbitmq:
-      host: ${RABBITMQ_HOST}
-      port: ${RABBITMQ_PORT}
-      username: ${RABBITMQ_USERNAME}
-      password: ${RABBITMQ_PASSWORD}
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
 
   management:
     endpoints:
       web:
         exposure:
           include: health,info,refresh,busrefresh
+logging:
+  file:
+    path: ${LOG_PATH}

@@ -9,7 +9,9 @@ import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
 public class EurecaApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(EurecaApplication.class, args);
+		System.out.println("Eureca application started");
 	}
 
 }

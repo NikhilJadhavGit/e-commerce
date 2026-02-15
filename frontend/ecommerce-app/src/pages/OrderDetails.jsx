@@ -16,7 +16,7 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import { fetchOrderById } from "../api/orderApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 
 export default function OrderDetails() {
   const { id } = useParams();

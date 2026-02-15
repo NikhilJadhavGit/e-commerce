@@ -1,7 +1,7 @@
 import { AppBar, Toolbar, Typography, Button, Box, Badge } from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useNavigate } from "react-router-dom";
-import { getUser, login, logout } from "../authService";
+import { getUser, login, logout } from "../utils/authService";
 import { useEffect, useState } from "react";
 
 export default function Navbar() {

@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Callback from "./Callback";
-import { login, getUser, logout } from "./authService";
+import { login, getUser, logout } from "./utils/authService";
 import { useEffect, useState } from "react";
 import { AppBar, Toolbar, Typography, Button, Badge, Box } from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";

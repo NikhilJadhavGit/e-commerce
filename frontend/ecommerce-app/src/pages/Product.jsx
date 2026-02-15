@@ -3,7 +3,7 @@ import { Grid, Container, Typography } from "@mui/material";
 import { Pagination, Box } from "@mui/material";
 import ProductCard from "../components/ProductCard";
 import { fetchProducts } from "../api/productApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 
 export default function Products() {
   const [products, setProducts] = useState([]);

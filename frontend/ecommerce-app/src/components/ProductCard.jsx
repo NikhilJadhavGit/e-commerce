@@ -1,7 +1,7 @@
 import { Card, CardMedia, CardContent, Typography, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { addToCart } from "../api/cartApi";
-import { getUser, login } from "../authService";
+import { getUser, login } from "../utils/authService";
 
 
 export default function ProductCard({ product }) {
