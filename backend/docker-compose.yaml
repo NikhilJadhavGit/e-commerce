@@ -28,6 +28,28 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
     networks:
       - ecommerce-net
+  keycloak-proxy:
+    image: nginx:latest
+    container_name: keycloak-proxy
+
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+
+    networks:
+      - ecommerce-net
+  keycloak-containerised:
+    image: quay.io/keycloak/keycloak:25.0.1
+    container_name: keycloak-containerised
+    command: start-dev
+#    ports:
+#      - "8085:8080"
+    environment:
+      KC_HOSTNAME: keycloak-containerised
+      KC_HOSTNAME_STRICT: false
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    networks:
+      - ecommerce-net
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin
@@ -60,12 +82,12 @@ services:
       KAFKA_PROCESS_ROLES: broker,controller
 
       KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
 
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
 
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
 
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -219,8 +241,7 @@ services:
       LOG_PATH: /tmp/logs/gateway
       REDIS_HOST: redis
       REDIS_PORT: 6379
-
-      KEYCLOAK_URL: http://localhost:8085/realms/ecommerce
+      KEYCLOAK_URL: http://keycloak-proxy:80/realms/ecommerce
       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
 
       RABBITMQ_HOST: rabbitmq
@@ -240,6 +261,8 @@ services:
     environment:
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_URL: http://eureka:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: true
+      EUREKA_INSTANCE_HOSTNAME: host.docker.internal
       LOG_PATH: /tmp/logs/product
       DB_URL: jdbc:postgresql://postgres:5432/appdb
       DB_USERNAME: appuser
@@ -264,6 +287,8 @@ services:
     environment:
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_URL: http://eureka:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: true
+      EUREKA_INSTANCE_HOSTNAME: host.docker.internal
       LOG_PATH: /tmp/logs/cart
       DB_URL: jdbc:postgresql://postgres:5432/appdb
       DB_USERNAME: appuser
@@ -288,6 +313,8 @@ services:
     environment:
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_URL: http://eureka:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: true
+      EUREKA_INSTANCE_HOSTNAME: host.docker.internal
       LOG_PATH: /tmp/logs/order
       DB_URL: jdbc:postgresql://postgres:5432/appdb
       DB_USERNAME: appuser
@@ -314,6 +341,8 @@ services:
     environment:
       CONFIG_SERVER_URL: http://config-server:8888
       EUREKA_URL: http://eureka:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: true
+      EUREKA_INSTANCE_HOSTNAME: host.docker.internal
       LOG_PATH: /tmp/logs/notification
       DB_URL: jdbc:postgresql://postgres:5432/appdb
       DB_USERNAME: appuser
